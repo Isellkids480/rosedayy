@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Chikuu🌹</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{overflow:hidden;background:#fff}
+
+/* Curtains */
+.curtain{
+  position:fixed;top:0;width:50%;height:100vh;
+  background:linear-gradient(#ff4d6d,#ff8fab);
+  z-index:10;transition:2s ease;
+}
+.left{left:0}
+.right{right:0}
+.open .left{transform:translateX(-100%)}
+.open .right{transform:translateX(100%)}
+
+/* Content */
+.content{
+  height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  opacity:0;transition:2s
+}
+.open .content{opacity:1}
+
+/* Panda animation */
+.panda-wrap{animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-15px)}}
+
+.panda{
+  width:140px;height:140px;background:white;
+  border-radius:50%;position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,.2)
+}
+
+.ear{width:40px;height:40px;background:black;border-radius:50%;position:absolute;top:-10px}
+.ear.left{left:0}
+.ear.right{right:0}
+
+/* Eyes blink */
+.eye{
+  width:22px;height:30px;background:black;
+  border-radius:50%;position:absolute;top:45px;
+  animation:blink 4s infinite
+}
+@keyframes blink{
+  0%,95%,100%{height:30px}
+  97%{height:5px}
+}
+.eye.left{left:30px}
+.eye.right{right:30px}
+.eye::after{
+  content:"";width:8px;height:8px;
+  background:white;border-radius:50%;
+  position:absolute;top:6px;left:6px
+}
+
+.nose{
+  width:14px;height:10px;background:black;
+  border-radius:50%;position:absolute;
+  top:75px;left:63px
+}
+
+/* Paw wave */
+.paw{
+  width:30px;height:30px;background:black;
+  border-radius:50%;position:absolute;
+  right:-10px;top:85px;
+  animation:wave 1.5s infinite
+}
+@keyframes wave{
+  50%{transform:rotate(20deg) translateY(-5px)}
+}
+
+/* Rose hug */
+.rose{
+  font-size:2rem;position:absolute;
+  bottom:-5px;left:50%;transform:translateX(-50%)
+}
+
+/* Letter */
+.letter{
+  background:white;padding:22px;
+  border-radius:18px;margin-top:25px;
+  width:330px;text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.25)
+}
+h1{color:#ff4d6d}
+p{font-size:.95rem;color:#444;margin:10px 0}
+
+button{
+  margin-top:12px;padding:10px 22px;
+  background:#ff4d6d;color:white;
+  border:none;border-radius:25px;
+  cursor:pointer
+}
+button:hover{background:#e63950}
+
+.surprise{display:none;margin-top:10px;color:#ff4d6d;font-weight:500}
+
+/* Falling petals */
+.petals span{
+  position:absolute;font-size:1.5rem;
+  animation:fall linear infinite;top:-50px
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Curtains -->
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/03/audio_7bfa8b9c0e.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Petals -->
+<div class="petals"></div>
+
+<!-- Content -->
+<div class="content">
+
+  <div class="panda-wrap">
+    <div class="panda">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="nose"></div>
+      <div class="paw"></div>
+      <div class="rose">🌹</div>
+    </div>
+  </div>
+
+  <div class="letter">
+    <h1>Happy Rose Day Chiku 🌹</h1>
+    <p>
+      This panda came all the way  
+      just to give you this rose and a puchii from me 💋💋💋💋💋💋💋💋🤍
+    </p>
+
+    <button onclick="showSurprise()">Click for a surprise 💌</button>
+    <div class="surprise" id="msg">
+      Ek gulab for today 🌹  
+      Mera dil for forever 🫶
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Open curtains
+setTimeout(()=>document.body.classList.add("open"),500)
+
+// Surprise
+function showSurprise(){
+  document.getElementById("msg").style.display="block"
+}
+
+// Close curtains after 20 sec
+setTimeout(()=>document.body.classList.remove("open"),20000)
+
+// Petals
+const petals=document.querySelector('.petals')
+for(let i=0;i<25;i++){
+  let s=document.createElement('span')
+  s.innerHTML='🌸'
+  s.style.left=Math.random()*100+'vw'
+  s.style.animationDuration=(Math.random()*3+4)+'s'
+  petals.appendChild(s)
+}
+</script>
+
+</body>
+</html>
